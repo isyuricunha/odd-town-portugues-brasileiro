@@ -27,8 +27,8 @@ class DocumentationTests(unittest.TestCase):
         self.assertEqual(hashlib.sha256(license).hexdigest(),
                          "e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd")
         permission = (ROOT / "GAME-DEVELOPER-PERMISSION.md").read_text(encoding="utf-8-sig")
-        for text in ("Odd Town", "The Flying Baguette and Hyperstrange", "nonexclusive, royalty-free",
-                     "recorded contributor permission", "original English game text", "Attribution"):
+        for text in ("Odd Town", "The Flying Baguette", "Hyperstrange", "non-exclusive", "royalty-free",
+                     "affirmatively accepted", "English-language source text", "Attribution"):
             self.assertIn(text, permission)
         contributing = (ROOT / "CONTRIBUTING.md").read_text(encoding="utf-8-sig")
         self.assertIn("cada autor deve registrar em comentário próprio", contributing)

@@ -35,6 +35,24 @@ class WorkspaceTests(unittest.TestCase):
         self.assertEqual(unknown["scene_character"]["name"], "Justine")
         self.assertEqual(unknown["speaker"]["certainty"], "unknown")
 
+    def test_context_evidence_roundtrips_without_gender_columns(self):
+        evidence = {"source": "ScriptJessica#Speaker_Jessica",
+                    "neighboring_label": "ScriptJessica#Speaker_Daniel"}
+        row = {"id": "scene#unit", "row": 0, "EN": "He can wait.", "PTBR": "Fixture",
+               "context": {"speaker": {"name": "Jessica", "certainty": "label", **evidence},
+                           "addressee": {"certainty": "dynamic", "source": "player selection"},
+                           "referent": {"name": "Daniel", "certainty": "explicit-pronoun",
+                                        "gender": "masculine"}}}
+        import json
+        content = next(iter(batches([row], 500).values()))
+        decoded = json.loads(content)
+        updated, report = reconcile([decoded], [{**decoded, "row": 1, "PTBR": ""}])
+        self.assertEqual(updated[0]["context"], row["context"])
+        self.assertEqual(updated[0]["PTBR"], "Fixture")
+        self.assertEqual(report[0]["change"], "moved")
+        self.assertNotIn("gender", updated[0]["context"]["speaker"])
+        self.assertEqual(updated[0]["context"]["addressee"]["certainty"], "dynamic")
+
     def test_missing_markup_is_rejected(self):
         with self.assertRaisesRegex(ValueError, "marcadores"):
             validate_translation({"id": "a", "EN": "<b>{value}</>", "PTBR": "{value}"})
