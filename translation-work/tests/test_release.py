@@ -99,7 +99,7 @@ class ReleaseTests(unittest.TestCase):
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(data)
 
-    def commit_build(self, data, text="fixture"):
+    def commit_build(self, data, text="fixture", *, generated=False):
         records = [{"id": "fixture", "EN": "Fixture", "PTBR": text, "category": "dialogue"}]
         info = manifest(records, {}, [], 500, {"version": "1.0.2"}, DEPLOYMENT)
         self.write("translation-work/translations/manifest.json", canonical_json(info))
@@ -107,6 +107,10 @@ class ReleaseTests(unittest.TestCase):
             self.write(f"translation-work/translations/{name}", content)
         receipt = candidate_receipt(info, records)
         receipt["output"] = {PATCH: sha256(data).hexdigest()}
+        if generated:
+            self.write(".gitignore", b"/PTBR/\n/translation-work/build-manifest.json\n")
+            for name in (f"PTBR/{PATCH}", "translation-work/build-manifest.json"):
+                self.git("rm", "--cached", "-f", "--ignore-unmatch", name)
         self.write("translation-work/build-manifest.json", canonical_json(receipt))
         self.write(f"PTBR/{PATCH}", data)
         self.write("LICENSE", b"not an attachment")
@@ -132,6 +136,19 @@ class ReleaseTests(unittest.TestCase):
         self.assertLess(notes.index("Download"), notes.index("Comunidade"))
         self.assertEqual([r["assets"][0]["name"] for r in self.server.releases.values()],
                          [ASSET, ASSET])
+
+    def test_migrate_legacy_tag_then_publish_generated_output(self):
+        first = self.commit_build(b"legacy native")
+        self.run_publish(first)
+        self.server.releases[1]["body"] = "Legacy release without a native receipt."
+        second = self.commit_build(b"changed native", "shorter sign", generated=True)
+        self.assertNotIn("PTBR/", self.git("ls-files"))
+        self.assertEqual(self.run_publish(second)["tag"], "v1.0.1")
+        self.assertEqual(self.run_publish(second)["status"], "unchanged")
+        third = self.commit_build(b"changed native", "metadata only fixture", generated=True)
+        self.assertEqual(self.run_publish(third)["status"], "unchanged")
+        fourth = self.commit_build(b"another native", "another sign", generated=True)
+        self.assertEqual(self.run_publish(fourth)["tag"], "v1.0.2")
 
     def test_resume_interrupted_draft(self):
         sha = self.commit_build(b"native v1")

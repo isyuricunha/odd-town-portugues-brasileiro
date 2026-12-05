@@ -25,6 +25,7 @@ WEB = f"https://github.com/{REPO}"
 ASSET = "PTBR.zip"
 SEMVER = re.compile(r"v(0|[1-9]\d*)\.(0|[1-9]\d*)\.(0|[1-9]\d*)")
 SHA = re.compile(r"[0-9a-f]{40}")
+NATIVE_RECEIPT = re.compile(r"<!-- odd-town-pak-sha256: ([0-9a-f]{64}) -->")
 LABELS = {"dialogue": "Diálogos", "interface": "Menus e interface", "gameplay": "Textos de jogo"}
 
 
@@ -220,8 +221,15 @@ def publish(root, client, commit, ref):
         if previous_sha is None:
             raise ValueError("tag da release anterior ausente")
         git(root, "merge-base", "--is-ancestor", previous_sha, commit)
-        old = git(root, "show", f"{previous_sha}:PTBR/{PATCH}")
-        if sha256(old).hexdigest() == receipt["output"][PATCH]:
+        previous_hashes = NATIVE_RECEIPT.findall(previous.get("body") or "")
+        if len(previous_hashes) > 1:
+            raise ValueError("a release anterior tem recibos de pacote duplicados")
+        if previous_hashes:
+            previous_hash = previous_hashes[0]
+        else:
+            old = git(root, "show", f"{previous_sha}:PTBR/{PATCH}")
+            previous_hash = sha256(old).hexdigest()
+        if previous_hash == receipt["output"][PATCH]:
             return {"status": "unchanged", "tag": previous_tag}
         major, minor, patch = version
         tag = f"v{major}.{minor}.{patch + 1}"
@@ -236,6 +244,7 @@ def publish(root, client, commit, ref):
     zipped = package(root, receipt)
     body = notes(tag, previous_tag, changes(historic(root, previous_sha) if previous_sha else {},
                                             historic(root, commit)), receipt["source_build"]["version"])
+    body += f"\n<!-- odd-town-pak-sha256: {receipt['output'][PATCH]} -->\n"
     payload = {"tag_name": tag, "target_commitish": commit, "name": f"Odd Town PT-BR {tag}",
                "body": body, "draft": True, "prerelease": False}
     check_head()

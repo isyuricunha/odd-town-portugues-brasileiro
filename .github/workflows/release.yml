@@ -3,7 +3,11 @@ name: Publicar tradução PT-BR
 on:
   push:
     branches: [main]
-    paths: ['PTBR/**']
+    paths:
+      - 'EN/**'
+      - 'translation-work/translations/**'
+      - 'translation-work/*.py'
+      - '.github/workflows/release.yml'
   workflow_dispatch:
 
 permissions:
@@ -25,7 +29,23 @@ jobs:
           ref: ${{ github.sha }}
           fetch-depth: 0
           persist-credentials: false
+      - name: Conferir catálogo
+        id: catalog
+        shell: bash
+        run: |
+          python3 -B translation-work/toolkit.py check > "$RUNNER_TEMP/odd-town-catalog.json"
+          pending=$(jq -er '.pending' "$RUNNER_TEMP/odd-town-catalog.json")
+          if [[ "$pending" == 0 ]]; then
+            echo 'complete=true' >> "$GITHUB_OUTPUT"
+          else
+            echo "Tradução em andamento: $pending entradas pendentes."
+            echo 'complete=false' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Gerar pacote nativo
+        if: steps.catalog.outputs.complete == 'true'
+        run: python3 -B translation-work/toolkit.py build
       - name: Validar, empacotar e publicar
+        if: steps.catalog.outputs.complete == 'true'
         env:
           GH_TOKEN: ${{ github.token }}
         run: python3 translation-work/release.py

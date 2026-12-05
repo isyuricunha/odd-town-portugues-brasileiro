@@ -46,8 +46,8 @@ python3 -B translation-work/toolkit.py build
 python3 -B translation-work/toolkit.py verify-output
 ```
 
-O build exige todos os registros preenchidos e validados. Gere o pacote apenas após revisar os textos. O manifesto de build fica em `translation-work/build-manifest.json`; inclua-o no mesmo commit que o resultado em `PTBR/`. Recursos proprietários continuam sujeitos à autorização de seus titulares. A localização deste repositório não concede essa autorização.
+O build exige todos os registros preenchidos e validados. O pacote em `PTBR/` e o manifesto em `translation-work/build-manifest.json` são saídas geradas, ignoradas pelo Git. O build local é opcional para testar a tradução antes do envio.
 
-Envios à branch padrão que mudam `PTBR/` executam a validação de integridade, geram `PTBR.zip` com o caminho nativo na raiz e publicam uma GitHub Release. O primeiro pacote completo recebe `v1.0.0`; mudanças posteriores no arquivo nativo incrementam a versão de correção. Progresso nos lotes, desacompanhado de um novo pacote, não dispara publicação. O disparo manual serve para inicializar a primeira Release de um build completo já presente na branch padrão ou retomar uma tentativa interrompida. O cliente foi exercitado contra respostas HTTP simuladas. A execução no GitHub ainda não foi verificada.
+Envios à branch padrão que mudam os lotes, as fontes ou o código de build ativam a conferência do catálogo. Com entradas pendentes, o Actions encerra sem publicar. Com o catálogo completo, o Actions gera o PAK, verifica o resultado, empacota `PTBR.zip` com o caminho nativo na raiz e publica a GitHub Release. A primeira versão é `v1.0.0`. Alterações no PAK incrementam a versão de correção. Repetir a execução com os mesmos bytes não cria outra release. O disparo manual também está disponível na branch padrão.
 
 A [licença pública](../LICENSE), a [permissão de integração oficial](../GAME-DEVELOPER-PERMISSION.md) e o [procedimento de contribuição](../CONTRIBUTING.md) ficam na raiz, fora do pacote do jogo.

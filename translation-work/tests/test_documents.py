@@ -52,7 +52,9 @@ class DocumentationTests(unittest.TestCase):
         for tag in ("v1.0.0", "v1.0.1", "v1.0.9"):
             self.assertEqual(public_claims(notes(tag, None, [], "1.0.2")), (False, False))
         workflow = (ROOT / ".github/workflows/release.yml").read_text(encoding="utf-8-sig")
-        for gate in ("paths: ['PTBR/**']", "workflow_dispatch:", "contents: write",
+        self.assertNotIn("'PTBR/**'", workflow)
+        for gate in ("'translation-work/translations/**'", "workflow_dispatch:", "contents: write",
+                     "toolkit.py build", "steps.catalog.outputs.complete",
                      "python3 translation-work/release.py", "fetch-depth: 0",
                      "cancel-in-progress: false"):
             self.assertIn(gate, workflow)
