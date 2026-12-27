@@ -32,7 +32,7 @@ Credit may appear in the game's credits, update notes, accompanying documentatio
 
 ## 4. Relationship to CC BY-NC-SA 4.0
 
-The Translation remains available to the general public under the separate **CC BY-NC-SA 4.0** license to the extent that the respective licensors have the authority to apply it. The complete public license is in [LICENSE](./LICENSE), and the official legal code is available at https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en.
+The Translation remains available to the general public under the separate **CC BY-NC-SA 4.0** license to the extent that the respective licensors have the authority to apply it. The complete public license is in [LICENSE-CONTENT](./LICENSE-CONTENT), and the official legal code is available at https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode.en.
 
 This document grants **additional rights only to the Authorized Developer for the purposes specified above**. In particular, the public license's NonCommercial and ShareAlike restrictions do not limit exercises of the rights specifically authorized by this separate grant. This document does not change the CC legal code or extend the additional commercial permission to the public at large.
 

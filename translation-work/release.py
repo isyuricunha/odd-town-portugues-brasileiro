@@ -163,7 +163,7 @@ def notes(tag, previous_tag, changelog, version):
         "Confira a versão do seu jogo antes da instalação.\n\n"
         "## 💬 Comunidade e suporte\n\n"
         f"[Vai Brasil no Discord](https://discord.gg/uFEwSMwUYb) · [Relatar problema]({WEB}/issues)\n\n"
-        f"[Licença]({WEB}/blob/{tag}/LICENSE) · "
+        f"[Licença]({WEB}/blob/{tag}/LICENSE-CONTENT) · "
         f"[Permissão de integração oficial]({WEB}/blob/{tag}/GAME-DEVELOPER-PERMISSION.md)\n"
     )
 

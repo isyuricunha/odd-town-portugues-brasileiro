@@ -50,4 +50,4 @@ O build exige todos os registros preenchidos e validados. O pacote em `PTBR/` e 
 
 Envios à branch padrão que mudam os lotes, as fontes ou o código de build ativam a conferência do catálogo. Com entradas pendentes, o Actions encerra sem publicar. Com o catálogo completo, o Actions gera o PAK, verifica o resultado, empacota `PTBR.zip` com o caminho nativo na raiz e publica a GitHub Release. A primeira versão é `v1.0.0`. Alterações no PAK incrementam a versão de correção. Repetir a execução com os mesmos bytes não cria outra release. O disparo manual também está disponível na branch padrão.
 
-A [licença pública](../LICENSE), a [permissão de integração oficial](../GAME-DEVELOPER-PERMISSION.md) e o [procedimento de contribuição](../CONTRIBUTING.md) ficam na raiz, fora do pacote do jogo.
+A [licença pública](../LICENSE-CONTENT), a [permissão de integração oficial](../GAME-DEVELOPER-PERMISSION.md) e o [procedimento de contribuição](../CONTRIBUTING.md) ficam na raiz, fora do pacote do jogo.

@@ -43,6 +43,8 @@ Quem quiser apoiar o projeto pode contribuir voluntariamente via Pix, em `pix@yu
 
 ## 📜 Licença
 
-Os materiais originais do projeto cujos direitos podem ser licenciados seguem a [CC BY-NC-SA 4.0](./LICENSE). Dê crédito e indique alterações (**BY**), use o material para fins não comerciais (**NC**) e compartilhe adaptações sob a mesma licença ou uma licença compatível autorizada (**SA**). [Resumo da Creative Commons](https://creativecommons.org/licenses/by-nc-sa/4.0/)
+**Código e ferramentas:** [GNU AGPL v3.0](LICENSE).
+
+Os materiais originais do projeto cujos direitos podem ser licenciados seguem a [CC BY-NC-SA 4.0](./LICENSE-CONTENT). Dê crédito e indique alterações (**BY**), use o material para fins não comerciais (**NC**) e compartilhe adaptações sob a mesma licença ou uma licença compatível autorizada (**SA**). [Resumo da Creative Commons](https://creativecommons.org/licenses/by-nc-sa/4.0/)
 
 A [permissão para integração oficial](./GAME-DEVELOPER-PERMISSION.md) permite que os responsáveis pelo jogo incorporem comercialmente o material autorizado, sem royalties e com crédito. O [guia de contribuição](./CONTRIBUTING.md) descreve como registrar esse consentimento. A tradução é um projeto independente. Textos originais do jogo, arte, marcas e recursos nativos continuam sujeitos aos direitos de seus titulares.

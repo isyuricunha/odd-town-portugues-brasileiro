@@ -10,4 +10,4 @@ Se o pull request inclui texto, documentação ou outro material original passí
 
 Identifique os arquivos ou commits cobertos se o pull request misturar autores ou materiais. A manutenção confere o registro antes do merge e preserva o link, a autoria e o escopo junto à contribuição. Se o consentimento faltar ou se os direitos forem incertos, a redação fica fora da tradução até a regularização. Abrir issue, enviar código ou marcar caixa no nome de outra pessoa não concede essa permissão.
 
-Sugestões de fatos, relatos de bugs e revisão sem redação original podem ser tratados como feedback. Direitos sobre textos, imagens, código e marcas de terceiros continuam com seus titulares. Consulte a [licença pública](./LICENSE) e a [permissão adicional em inglês](./GAME-DEVELOPER-PERMISSION.md).
+Sugestões de fatos, relatos de bugs e revisão sem redação original podem ser tratados como feedback. Direitos sobre textos, imagens, código e marcas de terceiros continuam com seus titulares. Consulte a [licença pública](./LICENSE-CONTENT) e a [permissão adicional em inglês](./GAME-DEVELOPER-PERMISSION.md).

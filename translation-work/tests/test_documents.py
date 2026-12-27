@@ -23,7 +23,7 @@ def public_claims(text):
 
 class DocumentationTests(unittest.TestCase):
     def test_official_license_and_opt_in(self):
-        license = (ROOT / "LICENSE").read_bytes()
+        license = (ROOT / "LICENSE-CONTENT").read_bytes()
         self.assertEqual(hashlib.sha256(license).hexdigest(),
                          "e66c269d4819aaab34b49ef5220c4ddab6756f21bb5180761a4eb8561f2b7bbd")
         permission = (ROOT / "GAME-DEVELOPER-PERMISSION.md").read_text(encoding="utf-8-sig")
@@ -47,7 +47,7 @@ class DocumentationTests(unittest.TestCase):
         self.assertIn(f"{WEB}/releases", readme)
         self.assertIn("quando estiver disponível", readme)
         self.assertIn("https://discord.gg/uFEwSMwUYb", readme)
-        for link in ("./LICENSE", "./GAME-DEVELOPER-PERMISSION.md", "./CONTRIBUTING.md"):
+        for link in ("./LICENSE-CONTENT", "./GAME-DEVELOPER-PERMISSION.md", "./CONTRIBUTING.md"):
             self.assertIn(link, readme)
         for tag in ("v1.0.0", "v1.0.1", "v1.0.9"):
             self.assertEqual(public_claims(notes(tag, None, [], "1.0.2")), (False, False))
